@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TinyS Search</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 40rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 1.5rem; }
+    form { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+    input[type="text"] {
+      flex: 1;
+      font-size: 1rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #888;
+      border-radius: 4px;
+    }
+    button {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid #888;
+      border-radius: 4px;
+      cursor: pointer;
+      background: transparent;
+    }
+    .meta { color: #777; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .result { margin-bottom: 1.5rem; }
+    .result a { font-size: 1.05rem; text-decoration: none; }
+    .result a:hover { text-decoration: underline; }
+    .result .url { color: #4a8; font-size: 0.85rem; display: block; margin-bottom: 0.2rem; }
+    .result .score { color: #999; font-size: 0.75rem; }
+    .result .snippet { color: inherit; opacity: 0.85; margin-top: 0.2rem; }
+    mark { background: #ff0; color: #000; padding: 0 0.1em; }
+  </style>
+</head>
+<body>
+  <h1>TinyS Search</h1>
+  <form action="/" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search..." autofocus>
+    <button type="submit">Search</button>
+  </form>
+
+  {% if query.strip() %}
+    <p class="meta">{{ results | length }} result{{ "" if results | length == 1 else "s" }} for "{{ query }}"</p>
+    {% for r in results %}
+      <div class="result">
+        <span class="url">{{ r.url }}</span>
+        <a href="{{ r.url }}">{{ r.title or r.url }}</a>
+        <span class="score">score: {{ "%.3f" | format(r.score) }}</span>
+        <div class="snippet">{{ r.snippet | highlight }}</div>
+      </div>
+    {% else %}
+      <p>No results found.</p>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>

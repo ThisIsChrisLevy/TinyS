@@ -1,0 +1,11 @@
+pyproject.toml
+storage/__init__.py
+storage/crawl_store.py
+storage/index_store.py
+storage/schema.py
+tests/test_storage.py
+tinys.egg-info/PKG-INFO
+tinys.egg-info/SOURCES.txt
+tinys.egg-info/dependency_links.txt
+tinys.egg-info/requires.txt
+tinys.egg-info/top_level.txt
